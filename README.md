@@ -1,0 +1,2 @@
+Welcome to minihell terminal!
+
