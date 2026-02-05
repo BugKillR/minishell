@@ -6,7 +6,7 @@
 /*   By: kkeskin <kkeskin@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 18:22:26 by kkeskin           #+#    #+#             */
-/*   Updated: 2026/02/05 06:15:13 by kkeskin          ###   ########.fr       */
+/*   Updated: 2026/02/05 06:29:03 by kkeskin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include <readline/history.h>
 #include <unistd.h>
 
-static void print_tokens(t_token *list)
+static void	print_tokens(t_token *list)
 {
 	while (list)
 	{
@@ -27,11 +27,11 @@ static void print_tokens(t_token *list)
 
 static void	update(const char *prompt)
 {
+	char	*line;
+	t_token	*tokens;
+
 	while (1)
 	{
-		char 	*line;
-		t_token	*tokens;
-		
 		line = readline(prompt);
 		if (!line || !ft_strncmp(line, "exit", 4))
 		{
@@ -55,14 +55,9 @@ int	main(int argc, char *argv[], char *envp[])
 
 	(void)argc;
 	(void)argv;
-
 	prompt = generate_prompt(envp);
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, SIG_IGN);
-	//t_list		*collector;
-	
-	//collector = NULL;
-	//ft_lstadd_back(&collector, ft_lstnew(prompt));
 	update(prompt);
 	return (rl_clear_history(), free((void *)prompt), 0);
 }

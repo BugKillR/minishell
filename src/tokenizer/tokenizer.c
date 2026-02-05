@@ -6,7 +6,7 @@
 /*   By: kkeskin <kkeskin@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/05 04:57:25 by kkeskin           #+#    #+#             */
-/*   Updated: 2026/02/05 06:11:29 by kkeskin          ###   ########.fr       */
+/*   Updated: 2026/02/05 06:31:36 by kkeskin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static t_token	*new_token(char *str, t_token_type type)
 
 static void	token_add_back(t_token **lst, t_token *new)
 {
-	t_token *tmp;
+	t_token	*tmp;
 
 	tmp = NULL;
 	if (!*lst)
@@ -41,9 +41,10 @@ static void	token_add_back(t_token **lst, t_token *new)
 
 char	*read_word(char *line, int *i)
 {
-	int		start = *i;
+	int		start;
 	char	quote;
 
+	start = *i;
 	while (line[*i] && !ft_isspace(line[*i]) && !ft_strchr("|<>", line[*i]))
 	{
 		if (line[*i] == '\'' || line[*i] == '"')
@@ -140,7 +141,7 @@ t_token	*tokenize(char *line)
 		else if (ft_strchr("|<>", line[i]))
 		{
 			type = check_operator(line, &i);
-			token_add_back(&head, new_token(ft_strdup(""), type)); 
+			token_add_back(&head, new_token(ft_strdup(""), type));
 		}
 		else
 		{
